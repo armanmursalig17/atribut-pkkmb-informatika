@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek Nomor Pengambilan</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('teknik.jpg'); /* GANTI nama file sesuai gambarmu */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1.welcome {
+      margin-top: 40px;
+      font-size: 24px;
+      color: white;
+      text-shadow: 1px 1px 3px black;
+    }
+
+    .box {
+      margin: 20px auto;
+      padding: 40px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.9); /* transparan agar background terlihat */
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      background-color: navy;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: darkblue;
+    }
+
+    .login-btn {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Teks ucapan selamat datang -->
+  <h1 class="welcome">Selamat datang Mahasiswa Baru,<br>Terima kasih sudah memesan!</h1>
+
+  <!-- ✅ Box pengecekan nama -->
+  <div class="box">
+    <h2>Cek Nomor Pengambilan</h2>
+    <input type="text" id="cekNama" placeholder="Masukkan nama lengkap"><br>
+    <button onclick="cekNama()">Cek Nama</button><br>
+  </div>
+
+  <!-- ✅ Tombol login di luar box -->
+  <div class="login-btn">
+    <button onclick="window.location.href='login.html'">Login Admin</button>
+  </div>
+
+  <script>
+    function cekNama() {
+      const nama = document.getElementById("cekNama").value;
+      if (nama === "") {
+        Swal.fire("Peringatan", "Silakan masukkan nama terlebih dahulu!", "warning");
+        return;
+      }
+
+      fetch("cek_nama.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "nama=" + encodeURIComponent(nama)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === "found") {
+          Swal.fire({
+            icon: 'success',
+            title: 'Data Ditemukan!',
+            html: `<strong>Nama:</strong> ${data.nama}<br><strong>Nomor:</strong> ${data.nomor}`,
+            confirmButtonText: 'Tutup'
+          });
+        } else {
+          Swal.fire("Data Tidak Ditemukan", "Nama tidak cocok dengan data manapun.", "error");
+        }
+      })
+      .catch(error => {
+        Swal.fire("Kesalahan", "Terjadi masalah saat memproses permintaan.", "error");
+      });
+    }
+  </script>
+</body>
+</html>
