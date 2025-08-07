@@ -1,0 +1,1 @@
+# atribut-pkkmb-informatika
